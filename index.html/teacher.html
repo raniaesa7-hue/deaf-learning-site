@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المعلم - منصة تعليم الأطفال الصم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تنسيقات خاصة بصفحة المعلم */
+        .teacher-header {
+            background: linear-gradient(to left, var(--primary-blue), var(--purple));
+            padding: 25px 30px;
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .teacher-title {
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .teacher-title i {
+            font-size: 36px;
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .teacher-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .teacher-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* بطاقة التحليل الإحصائي */
+        .analytics-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--gray-light);
+            border: 2px solid var(--gray-medium);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        /* الرسوم البيانية */
+        .chart-container {
+            height: 300px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .chart-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f0f7ff, #e6f4ea);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .chart-icon {
+            font-size: 60px;
+            color: var(--primary-blue);
+        }
+        
+        .chart-data {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .data-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .data-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+        }
+        
+        .data-label {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+        
+        /* جدول الطلاب */
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .students-table th {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        .students-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+        
+        .students-table tr:hover {
+            background: var(--gray-light);
+        }
+        
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .student-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 18px;
+        }
+        
+        .progress-cell {
+            min-width: 150px;
+        }
+        
+        .progress-bar-small {
+            height: 8px;
+            background: var(--gray-medium);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill-small {
+            height: 100%;
+            border-radius: 4px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #e6f4ea;
+            color: var(--primary-green);
+        }
+        
+        .status-needs-help {
+            background: #ffebee;
+            color: var(--red);
+        }
+        
+        .status-absent {
+            background: #f0f0f0;
+            color: var(--gray-dark);
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* تقارير التقييم السلوكي */
+        .behavior-reports {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .report-item {
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-right: 5px solid var(--primary-blue);
+        }
+        
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .report-student {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .report-date {
+            color: var(--gray-dark);
+            font-size: 14px;
+        }
+        
+        .report-metrics {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .metric-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .metric-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .metric-text {
+            font-size: 14px;
+        }
+        
+        .metric-value {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .report-notes {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--gray-dark);
+            line-height: 1.5;
+        }
+        
+        /* أدوات المعلم */
+        .teacher-tools {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tool-card {
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary-blue);
+        }
+        
+        .tool-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .tool-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .tool-desc {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+        
+        /* تذييل الصفحة */
+        .teacher-footer {
+            padding: 25px 30px;
+            border-top: 2px solid var(--gray-medium);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background-color: var(--gray-light);
+        }
+        
+        .export-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .teacher-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-stats {
+                justify-content: center;
+            }
+            
+            .students-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .export-options {
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen fade-in">
+        <!-- رأس الصفحة -->
+        <header class="teacher-header">
+            <div class="teacher-title">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>👩‍🏫 لوحة المعلم</span>
+            </div>
+            
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalStudents">12</span>
+                    <span class="stat-label">الطلاب</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="activeLessons">8</span>
+                    <span class="stat-label">الدروس النشطة</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="avgProgress">78%</span>
+                    <span class="stat-label">متوسط التقدم</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="behaviorScore">4.2</span>
+                    <span class="stat-label">التقييم السلوكي</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- محتوى الصفحة -->
+        <main class="teacher-content">
+            <!-- قسم التحليل الإحصائي -->
+            <section class="analytics-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        التحليل الإحصائي
+                    </h2>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-period="week">أسبوع</button>
+                        <button class="filter-btn" data-period="month">شهر</button>
+                        <button class="filter-btn" data-period="year">سنة</button>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="progressChart">
+                        <div class="chart-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>مخطط تقدم الطلاب</h3>
+                        <p>تتبع أداء الطلاب عبر المواد المختلفة</p>
+                    </div>
+                </div>
+                
+                <div class="chart-data">
+                    <div class="data-item">
+                        <span class="data-value" id="attendanceRate">94%</span>
+                        <span class="data-label">نسبة الحضور</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-value" id="completionRate">82%</span>
+                        <span class="data-label">نسبة الإكمال</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-value" id="avgScore">86%</span>
+                        <span class="data-label">متوسط الدرجات</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-value" id="engagementRate">88%</span>
+                        <span class="data-label">معدل المشاركة</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- قسم تقارير التقييم السلوكي -->
+            <section class="behavior-reports">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-clipboard-check"></i>
+                        تقارير التقييم السلوكي
+                    </h2>
+                    <button class="btn" onclick="generateReport()">
+                        <i class="fas fa-download"></i>
+                        تصدير التقرير
+                    </button>
+                </div>
+                
+                <div id="behaviorReportsList">
+                    <!-- سيتم إضافة التقارير ديناميكيًا -->
+                </div>
+                
+                <div class="tools-grid">
+                    <div class="tool-card" onclick="addBehaviorNote()">
+                        <div class="tool-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="tool-name">إضافة ملاحظة</div>
+                        <div class="tool-desc">سجل ملاحظات جديدة عن الطلاب</div>
+                    </div>
+                    
+                    <div class="tool-card" onclick="viewAllReports()">
+                        <div class="tool-icon">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="tool-name">عرض جميع التقارير</div>
+                        <div class="tool-desc">تصفح جميع تقارير التقييم</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- قسم قائمة الطلاب -->
+            <section class="analytics-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-users"></i>
+                        قائمة الطلاب
+                    </h2>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-status="all">الكل</button>
+                        <button class="filter-btn" data-status="active">نشيط</button>
+                        <button class="filter-btn" data-status="needs-help">يحتاج مساعدة</button>
+                    </div>
+                </div>
+                
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>الطالب</th>
+                            <th>المادة</th>
+                            <th>التقدم</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <!-- سيتم إضافة الطلاب ديناميكيًا -->
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-secondary" onclick="loadMoreStudents()">
+                        <i class="fas fa-plus"></i>
+                        تحميل المزيد
+                    </button>
+                </div>
+            </section>
+            
+            <!-- أدوات المعلم -->
+            <section class="teacher-tools">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-tools"></i>
+                        أدوات المعلم
+                    </h2>
+                </div>
+                
+                <div class="tools-grid">
+                    <div class="tool-card" onclick="createAssignment()">
+                        <div class="tool-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="tool-name">إنشاء واجب</div>
+                        <div class="tool-desc">أنشئ واجبات دراسية جديدة</div>
+                    </div>
+                    
+                    <div class="tool-card" onclick="scheduleLesson()">
+                        <div class="tool-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="tool-name">جدولة درس</div>
+                        <div class="tool-desc">حدد مواعيد الدروس القادمة</div>
+                    </div>
+                    
+                    <div class="tool-card" onclick="sendMessageToParents()">
+                        <div class="tool-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="tool-name">مراسلة أولياء الأمور</div>
+                        <div class="tool-desc">تواصل مع أولياء أمور الطلاب</div>
+                    </div>
+                    
+                    <div class="tool-card" onclick="viewAnalytics()">
+                        <div class="tool-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="tool-name">تحليلات متقدمة</div>
+                        <div class="tool-desc">تحليل أداء الطلاب بالتفصيل</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- تذييل الصفحة -->
+        <footer class="teacher-footer">
+            <div>
+                <p>آخر تحديث: <strong id="lastUpdate">اليوم 10:30 ص</strong></p>
+                <p>عدد التقارير: <strong id="totalReports">24</strong> تقرير</p>
+            </div>
+            
+            <div class="export-options">
+                <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </button>
+                <button class="btn" onclick="exportData()">
+                    <i class="fas fa-file-export"></i>
+                    تصدير البيانات
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script>
+        // بيانات الطلاب والتقارير
+        const studentsData = [
+            {
+                id: 1,
+                name: "أحمد محمد",
+                avatar: "👦",
+                subject: "اللغة العربية",
+                progress: 85,
+                status: "active",
+                lastActivity: "منذ ساعتين"
+            },
+            {
+                id: 2,
+                name: "سارة علي",
+                avatar: "👧",
+                subject: "الرياضيات",
+                progress: 92,
+                status: "active",
+                lastActivity: "منذ 5 ساعات"
+            },
+            {
+                id: 3,
+                name: "عمر خالد",
+                avatar: "🧒",
+                subject: "العلوم",
+                progress: 45,
+                status: "needs-help",
+                lastActivity: "منذ يومين"
+            },
+            {
+                id: 4,
+                name: "فاطمة حسن",
+                avatar: "👩",
+                subject: "لغة الإشارة",
+                progress: 100,
+                status: "active",
+                lastActivity: "اليوم"
+            },
+            {
+                id: 5,
+                name: "خالد عبدالله",
+                avatar: "👨",
+                subject: "القيم والأخلاق",
+                progress: 78,
+                status: "active",
+                lastActivity: "منذ 3 أيام"
+            },
+            {
+                id: 6,
+                name: "ليلى محمود",
+                avatar: "👩",
+                subject: "البيئة والاستدامة",
+                progress: 30,
+                status: "needs-help",
+                lastActivity: "منذ أسبوع"
+            }
+        ];
+
+        // بيانات تقارير التقييم السلوكي
+        const behaviorReports = [
+            {
+                id: 1,
+                studentId: 1,
+                studentName: "أحمد محمد",
+                date: "2024-01-15",
+                subject: "اللغة العربية",
+                attention: "ممتاز",
+                interaction: "جيد",
+                persistence: "ممتاز",
+                notes: "الطالب متفاعل بشكل جيد، يحتاج إلى مزيد من التركيز على الإشارات المعقدة."
+            },
+            {
+                id: 2,
+                studentId: 2,
+                studentName: "سارة علي",
+                date: "2024-01-14",
+                subject: "الرياضيات",
+                attention: "ممتاز",
+                interaction: "ممتاز",
+                persistence: "جيد",
+                notes: "أداء ممتاز، تظهر قدرة عالية على الفهم السريع."
+            },
+            {
+                id: 3,
+                studentId: 3,
+                studentName: "عمر خالد",
+                date: "2024-01-13",
+                subject: "العلوم",
+                attention: "يحتاج دعم",
+                interaction: "جيد",
+                persistence: "يحتاج دعم",
+                notes: "يحتاج إلى دعم إضافي في التركيز والمثابرة."
+            },
+            {
+                id: 4,
+                studentId: 4,
+                studentName: "فاطمة حسن",
+                date: "2024-01-12",
+                subject: "لغة الإشارة",
+                attention: "ممتاز",
+                interaction: "ممتاز",
+                persistence: "ممتاز",
+                notes: "أداء استثنائي، تتقن الإشارات بسرعة ودقة."
+            }
+        ];
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStudentsTable();
+            loadBehaviorReports();
+            setupFilters();
+            updateStatistics();
+            setupEventListeners();
+        });
+
+        // تحميل جدول الطلاب
+        function loadStudentsTable() {
+            const tableBody = document.getElementById('studentsTableBody');
+            tableBody.innerHTML = '';
+            
+            studentsData.forEach(student => {
+                const row = document.createElement('tr');
+                row.dataset.studentId = student.id;
+                row.dataset.status = student.status;
+                
+                // تحديد لون شريط التقدم بناءً على النسبة
+                let progressColor = '#26a269'; // أخضر
+                if (student.progress < 50) progressColor = '#dc143c'; // أحمر
+                else if (student.progress < 75) progressColor = '#e5a50a'; // برتقالي
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="student-info">
+                            <div class="student-avatar">${student.avatar}</div>
+                            <div>
+                                <div style="font-weight: 600;">${student.name}</div>
+                                <div style="font-size: 12px; color: var(--gray-dark);">
+                                    ${student.lastActivity}
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${student.subject}</td>
+                    <td class="progress-cell">
+                        <div>${student.progress}%</div>
+                        <div class="progress-bar-small">
+                            <div class="progress-fill-small" style="width: ${student.progress}%; background: ${progressColor};"></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-badge status-${student.status}">
+                            ${getStatusText(student.status)}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="action-btn" onclick="viewStudentDetails(${student.id})">
+                            <i class="fas fa-eye"></i>
+                            عرض
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // تحميل تقارير التقييم السلوكي
+        function loadBehaviorReports() {
+            const reportsContainer = document.getElementById('behaviorReportsList');
+            reportsContainer.innerHTML = '';
+            
+            behaviorReports.forEach(report => {
+                const reportElement = document.createElement('div');
+                reportElement.className = 'report-item';
+                
+                // تحديد لون الأيقونة بناءً على التقييم
+                const getRatingIcon = (rating) => {
+                    if (rating === 'ممتاز') return '⭐';
+                    if (rating === 'جيد') return '👍';
+                    return '🤝';
+                };
+                
+                // تحديد لون الخلفية بناءً على التقييم
+                const getRatingColor = (rating) => {
+                    if (rating === 'ممتاز') return '#26a269';
+                    if (rating === 'جيد') return '#1a5fb4';
+                    return '#e5a50a';
+                };
+                
+                reportElement.innerHTML = `
+                    <div class="report-header">
+                        <div class="report-student">${report.studentName}</div>
+                        <div class="report-date">${formatDate(report.date)}</div>
+                    </div>
+                    <div style="font-size: 14px; color: var(--gray-dark); margin-bottom: 10px;">
+                        📘 ${report.subject}
+                    </div>
+                    <div class="report-metrics">
+                        <div class="metric-item">
+                            <div class="metric-icon" style="background: ${getRatingColor(report.attention)}; color: white;">
+                                ${getRatingIcon(report.attention)}
+                            </div>
+                            <div class="metric-text">
+                                <span class="metric-value">${report.attention}</span>
+                                <div>الانتباه</div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon" style="background: ${getRatingColor(report.interaction)}; color: white;">
+                                ${getRatingIcon(report.interaction)}
+                            </div>
+                            <div class="metric-text">
+                                <span class="metric-value">${report.interaction}</span>
+                                <div>التفاعل</div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon" style="background: ${getRatingColor(report.persistence)}; color: white;">
+                                ${getRatingIcon(report.persistence)}
+                            </div>
+                            <div class="metric-text">
+                                <span class="metric-value">${report.persistence}</span>
+                                <div>المثابرة</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="report-notes">
+                        <strong>ملاحظات:</strong> ${report.notes}
+                    </div>
+                `;
+                
+                reportsContainer.appendChild(reportElement);
+            });
+            
+            // تحديث عدد التقارير
+            document.getElementById('totalReports').textContent = behaviorReports.length;
+        }
+
+        // إعداد الفلاتر
+        function setupFilters() {
+            // فلاتر الفترة الزمنية
+            document.querySelectorAll('.filter-btn[data-period]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn[data-period]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    updateChartData(this.dataset.period);
+                });
+            });
+            
+            // فلاتر حالة الطلاب
+            document.querySelectorAll('.filter-btn[data-status]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn[data-status]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filterStudents(this.dataset.status);
+                });
+            });
+        }
+
+        // تحديث الإحصائيات
+        function updateStatistics() {
+            // حساب متوسط التقدم
+            const avgProgress = Math.round(studentsData.reduce((sum, student) => sum + student.progress, 0) / studentsData.length);
+            document.getElementById('avgProgress').textContent = `${avgProgress}%`;
+            
+            // حساب معدل السلوك
+            let behaviorScore = 0;
+            let totalReports = 0;
+            
+            behaviorReports.forEach(report => {
+                const attentionScore = getRatingScore(report.attention);
+                const interactionScore = getRatingScore(report.interaction);
+                const persistenceScore = getRatingScore(report.persistence);
+                
+                behaviorScore += (attentionScore + interactionScore + persistenceScore) / 3;
+                totalReports++;
+            });
+            
+            const avgBehaviorScore = totalReports > 0 ? (behaviorScore / totalReports).toFixed(1) : '0.0';
+            document.getElementById('behaviorScore').textContent = avgBehaviorScore;
+            
+            // تحديث عدد الطلاب والدروس النشطة
+            document.getElementById('totalStudents').textContent = studentsData.length;
+            const activeLessons = studentsData.filter(s => s.status === 'active').length;
+            document.getElementById('activeLessons').textContent = activeLessons;
+            
+            // تحديث نسبة الحضور والإكمال (بيانات افتراضية)
+            document.getElementById('attendanceRate').textContent = '94%';
+            document.getElementById('completionRate').textContent = '82%';
+            document.getElementById('avgScore').textContent = '86%';
+            document.getElementById('engagementRate').textContent = '88%';
+        }
+
+        // تصفية الطلاب حسب الحالة
+        function filterStudents(status) {
+            const rows = document.querySelectorAll('#studentsTableBody tr');
+            
+            rows.forEach(row => {
+                if (status === 'all' || row.dataset.status === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // تحديث بيانات المخطط
+        function updateChartData(period) {
+            const chartPlaceholder = document.getElementById('progressChart');
+            
+            // بيانات افتراضية بناءً على الفترة
+            let data;
+            switch(period) {
+                case 'week':
+                    data = { label: 'أسبوع', color: '#1a5fb4' };
+                    break;
+                case 'month':
+                    data = { label: 'شهر', color: '#26a269' };
+                    break;
+                case 'year':
+                    data = { label: 'سنة', color: '#9141ac' };
+                    break;
+            }
+            
+            chartPlaceholder.innerHTML = `
+                <div class="chart-icon" style="color: ${data.color};">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>مخطط التقدم - ${data.label}</h3>
+                <p>بيانات أداء الطلاب خلال ${data.label} الحالي</p>
+                <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 10px; width: 80%;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>اللغة العربية</span>
+                        <span style="font-weight: 600;">85%</span>
+                    </div>
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 85%; background: ${data.color};"></div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; margin: 15px 0 10px;">
+                        <span>الرياضيات</span>
+                        <span style="font-weight: 600;">92%</span>
+                    </div>
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 92%; background: ${data.color};"></div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; margin: 15px 0 10px;">
+                        <span>العلوم</span>
+                        <span style="font-weight: 600;">45%</span>
+                    </div>
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 45%; background: ${data.color};"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // توليد تقرير
+        function generateReport() {
+            learningPlatform.showMessage('جاري إنشاء التقرير...', 'info');
+            
+            setTimeout(() => {
+                const reportData = {
+                    date: new Date().toLocaleDateString('ar-SA'),
+                    totalStudents: studentsData.length,
+                    avgProgress: document.getElementById('avgProgress').textContent,
+                    behaviorScore: document.getElementById('behaviorScore').textContent,
+                    reports: behaviorReports
+                };
+                
+                // حفظ التقرير في localStorage
+                localStorage.setItem('teacherReport', JSON.stringify(reportData, null, 2));
+                
+                learningPlatform.showMessage('تم إنشاء التقرير بنجاح!', 'success');
+                
+                // عرض خيارات التحميل
+                const download = confirm('هل تريد تحميل التقرير كملف JSON؟');
+                if (download) {
+                    downloadReport(reportData);
+                }
+            }, 1500);
+        }
+
+        // تحميل التقرير
+        function downloadReport(data) {
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `teacher_report_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // تصدير البيانات
+        function exportData() {
+            const exportData = {
+                students: studentsData,
+                behaviorReports: behaviorReports,
+                statistics: {
+                    totalStudents: studentsData.length,
+                    avgProgress: document.getElementById('avgProgress').textContent,
+                    behaviorScore: document.getElementById('behaviorScore').textContent,
+                    exportDate: new Date().toISOString()
+                }
+            };
+            
+            downloadReport(exportData);
+        }
+        // عرض تفاصيل الطالب
+        function viewStudentDetails(studentId) {
+            const student = studentsData.find(s => s.id === studentId);
+            if (student) {
+                const studentReports = behaviorReports.filter(r => r.studentId === studentId);
+                
+                let reportsHTML = '';
+                studentReports.forEach(report => {
+                    reportsHTML += `
+                        <div style="background: var(--gray-light); padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                            <div style="font-weight: 600;">${report.subject} - ${formatDate(report.date)}</div>
+                            <div>الانتباه: ${report.attention} | التفاعل: ${report.interaction} | المثابرة: ${report.persistence}</div>
+                            <div style="font-size: 14px; margin-top: 5px;">${report.notes}</div>
+                        </div>
+                    `;
+                });
+                
+                const details = `
+                    <strong>الاسم:</strong> ${student.name}<br>
+                    <strong>المادة:</strong> ${student.subject}<br>
+                    <strong>التقدم:</strong> ${student

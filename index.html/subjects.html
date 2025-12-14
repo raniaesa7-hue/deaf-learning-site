@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المواد الدراسية - منصة تعليم الأطفال الصم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تنسيقات خاصة بصفحة المواد */
+        .subjects-header {
+            background: linear-gradient(to left, var(--primary-blue), var(--primary-green));
+            padding: 25px 30px;
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .subjects-title {
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .subjects-title i {
+            font-size: 36px;
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--white);
+        }
+        
+        .subjects-content {
+            padding: 30px;
+        }
+        
+        .category-section {
+            margin-bottom: 50px;
+        }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .category-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 22px;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .subject-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 3px solid transparent;
+            position: relative;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-blue);
+        }
+        
+        .subject-card.completed {
+            border-color: var(--primary-green);
+        }
+        
+        .subject-card.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 30px;
+            height: 30px;
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .subject-header {
+            height: 150px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subject-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+        
+        .subject-card:hover .subject-image {
+            transform: scale(1.1);
+        }
+        
+        .subject-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 15px;
+            color: var(--white);
+        }
+        
+        .subject-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .subject-lessons {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .subject-body {
+            padding: 25px;
+        }
+        
+        .subject-description {
+            color: var(--gray-dark);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 80px;
+        }
+        
+        .subject-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .subject-level {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            color: var(--primary-blue);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .subject-progress {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-medium);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-green), var(--primary-blue));
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+        
+        .subject-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .continue-btn, .start-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .continue-btn {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .start-btn {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+        
+        .continue-btn:hover, .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .filters-section {
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .filters-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: var(--white);
+            border: 2px solid var(--gray-medium);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        .subjects-footer {
+            padding: 25px 30px;
+            border-top: 2px solid var(--gray-medium);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background-color: var(--gray-light);
+        }
+        
+        .stats-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            display: block;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+        
+        /* رسوم متحركة خاصة */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .subject-card {
+            animation: slideIn 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .subject-card:nth-child(1) { animation-delay: 0.1s; }
+        .subject-card:nth-child(2) { animation-delay: 0.2s; }
+        .subject-card:nth-child(3) { animation-delay: 0.3s; }
+        .subject-card:nth-child(4) { animation-delay: 0.4s; }
+        .subject-card:nth-child(5) { animation-delay: 0.5s; }
+        .subject-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        @media (max-width: 768px) {
+            .subjects-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .search-container {
+                max-width: 100%;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .subjects-footer {
+                flex-direction: column;
+            }
+            
+            .stats-info {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen fade-in">
+        <!-- رأس الصفحة -->
+        <header class="subjects-header">
+            <div class="subjects-title">
+                <i class="fas fa-book-open"></i>
+                <span>المواد الدراسية</span>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن مادة...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div>
+                <a href="dashboard.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </a>
+            </div>
+        </header>
+        
+        <!-- محتوى الصفحة -->
+        <main class="subjects-content">
+            <!-- قسم التصفية -->
+            <section class="filters-section">
+                <h3 class="filters-title">تصفية المواد:</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="completed">المكتملة</button>
+                    <button class="filter-btn" data-filter="inprogress">قيد التقدم</button>
+                    <button class="filter-btn" data-filter="new">جديدة</button>
+                    <button class="filter-btn" data-filter="easy">سهل</button>
+                    <button class="filter-btn" data-filter="medium">متوسط</button>
+                </div>
+            </section>
+            
+            <!-- المواد الأساسية -->
+            <section class="category-section">
+                <div class="category-header">
+                    <div>
+                        <h2 class="category-title">
+                            <span class="category-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </span>
+                            المواد الأساسية
+                        </h2>
+                        <p style="color: var(--gray-dark); margin-top: 10px;">
+                            اختر من المواد الأساسية للبدء في رحلة التعلم
+                        </p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="basicSubjectsCount">4</span>
+                        <span class="stat-label">مادة أساسية</span>
+                    </div>
+                </div>
+                
+                <div class="subjects-grid" id="basicSubjects">
+                    <!-- سيتم إضافة المواد ديناميكيًا -->
+                </div>
+            </section>
+            
+            <!-- المواد التربوية -->
+            <section class="category-section">
+                <div class="category-header">
+                    <div>
+                        <h2 class="category-title">
+                            <span class="category-icon">
+                                <i class="fas fa-heart"></i>
+                            </span>
+                            المواد التربوية
+                        </h2>
+                        <p style="color: var(--gray-dark); margin-top: 10px;">
+                            مواد تعزز القيم والمهارات الحياتية
+                        </p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="educationalSubjectsCount">2</span>
+                        <span class="stat-label">مادة تربوية</span>
+                    </div>
+                </div>
+                
+                <div class="subjects-grid" id="educationalSubjects">
+                    <!-- سيتم إضافة المواد ديناميكيًا -->
+                </div>
+            </section>
+        </main>
+        
+        <!-- تذييل الصفحة -->
+        <footer class="subjects-footer">
+            <div class="stats-info">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalSubjects">6</span>
+                    <span class="stat-label">مجموع المواد</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="completedSubjects">2</span>
+                    <span class="stat-label">مادة مكتملة</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="progressPercentage">65%</span>
+                    <span class="stat-label">متوسط التقدم</span>
+                </div>
+            </div>
+            
+            <div>
+                <button class="btn" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script>
+        // بيانات المواد الدراسية
+        const subjectsData = {
+            basic: [
+                {
+                    id: 1,
+                    name: "اللغة العربية",
+                    description: "تعلم القراءة والكتابة باللغة العربية مع دروس مصورة بلغة الإشارة",
+                    icon: "📘",
+                    color: "#1a5fb4",
+                    lessons: 12,
+                    completedLessons: 9,
+                    level: "سهل",
+                    difficulty: "easy",
+                    status: "inprogress",
+                    progress: 75
+                },
+                {
+                    id: 2,
+                    name: "الرياضيات",
+                    description: "تعلم العمليات الحسابية والأشكال الهندسية من خلال ألعاب تفاعلية",
+                    icon: "🧮",
+                    color: "#26a269",
+                    lessons: 15,
+                    completedLessons: 10,
+                    level: "متوسط",
+                    difficulty: "medium",
+                    status: "inprogress",
+                    progress: 67
+                },
+                {
+                    id: 3,
+                    name: "العلوم",
+                    description: "استكشف عالم العلوم من خلال تجارب افتراضية ومشاهدات مصورة",
+                    icon: "🔬",
+                    color: "#c64600",
+                    lessons: 10,
+                    completedLessons: 4,
+                    level: "سهل",
+                    difficulty: "easy",
+                    status: "inprogress",
+                    progress: 40
+                },
+                {
+                    id: 4,
+                    name: "لغة الإشارة",
+                    description: "تعلم أساسيات لغة الإشارة العربية للمحادثات اليومية",
+                    icon: "🤟",
+                    color: "#9141ac",
+                    lessons: 18,
+                    completedLessons: 18,
+                    level: "سهل",
+                    difficulty: "easy",
+                    status: "completed",
+                    progress: 100
+                }
+            ],
+            educational: [
+                {
+                    id: 5,
+                    name: "القيم والأخلاق",
+                    description: "تعلم القيم الإسلامية والأخلاق الحميدة من خلال قصص مصورة",
+                    icon: "❤️",
+                    color: "#dc143c",
+                    lessons: 8,
+                    completedLessons: 8,
+                    level: "سهل",
+                    difficulty: "easy",
+                    status: "completed",
+                    progress: 100
+                },
+                {
+                    id: 6,
+                    name: "البيئة والاستدامة",
+                    description: "تعرف على كيفية المحافظة على البيئة وأهمية الاستدامة",
+                    icon: "🌱",
+                    color: "#26a269",
+                    lessons: 6,
+                    completedLessons: 2,
+                    level: "سهل",
+                    difficulty: "easy",
+                    status: "inprogress",
+                    progress: 33
+                }
+            ]
+        };
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSubjects();
+            setupSearch();
+            setupFilters();
+            updateStats();
+            setupSubjectClicks();
+        });
+
+        // تحميل المواد
+        function loadSubjects() {
+            const basicContainer = document.getElementById('basicSubjects');
+            const educationalContainer = document.getElementById('educationalSubjects');
+            
+            // تحميل المواد الأساسية
+            subjectsData.basic.forEach(subject => {
+                basicContainer.appendChild(createSubjectCard(subject));
+            });
+            
+            // تحميل المواد التربوية
+            subjectsData.educational.forEach(subject => {
+                educationalContainer.appendChild(createSubjectCard(subject));
+            });
+        }
+
+        // إنشاء بطاقة مادة
+        function createSubjectCard(subject) {
+            const card = document.createElement('div');
+            card.className = `subject-card ${subject.status}`;
+            card.dataset.id = subject.id;
+            card.dataset.difficulty = subject.difficulty;
+            card.dataset.status = subject.status;
+            
+            const buttonText = subject.completedLessons > 0 ? 'استمر في التعلم' : 'ابدأ التعلم';
+            const buttonClass = subject.completedLessons > 0 ? 'continue-btn' : 'start-btn';
+            const buttonIcon = subject.completedLessons > 0 ? 'fas fa-play-circle' : 'fas fa-play';
+            
+            card.innerHTML = `
+                <div class="subject-header">
+                    <div class="subject-image" style="background: linear-gradient(135deg, ${subject.color}, ${lightenColor(subject.color, 30)})">
+                        <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 60px; color: white;">
+                            ${subject.icon}
+                        </div>
+                    </div>
+                    <div class="subject-overlay">
+                        <div class="subject-name">${subject.name}</div>
+                        <div class="subject-lessons">${subject.lessons} درس</div>
+                    </div>
+                </div>
+                <div class="subject-body">
+                    <p class="subject-description">${subject.description}</p>
+                    
+                    <div class="subject-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${subject.progress}%"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>التقدم</span>
+                            <span>${subject.progress}%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-meta">
+                        <span class="subject-level">${subject.level}</span>
+                        <span>${subject.completedLessons}/${subject.lessons} درس</span>
+                    </div>
+                    
+                    <div class="subject-actions">
+                        <button class="${buttonClass}" onclick="openLesson(${subject.id})">
+                            <i class="${buttonIcon}"></i>
+                            ${buttonText}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // فتح درس مادة معينة
+        function openLesson(subjectId) {
+            // البحث عن المادة
+            let subject = null;
+            
+            subjectsData.basic.forEach(s => {
+                if (s.id === subjectId) subject = s;
+            });
+            
+            subjectsData.educational.forEach(s => {
+                if (s.id === subjectId) subject = s;
+            });
+            
+            if (subject) {
+                // حفظ المادة المحددة في localStorage
+                localStorage.setItem('selectedSubject', JSON.stringify(subject));
+                
+                // عرض رسالة تحميل
+                learningPlatform.showMessage(`جاري تحميل دروس ${subject.name}...`, 'info');
+                
+                // إضافة تأثير للبطاقة
+                const card = document.querySelector(`.subject-card[data-id="${subjectId}"]`);
+                card.classList.add('pulse');
+                
+                // الانتقال لصفحة الدرس بعد تأخير قصير
+                setTimeout(() => {
+                    window.location.href = 'lesson.html';
+                }, 1000);
+            }
+        }
+
+        // إعداد البحث
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const allCards = document.querySelectorAll('.subject-card');
+                
+                allCards.forEach(card => {
+                    const subjectName = card.querySelector('.subject-name').textContent.toLowerCase();
+                    const subjectDesc = card.querySelector('.subject-description').textContent.toLowerCase();
+                    
+                    if (subjectName.includes(searchTerm) || subjectDesc.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        card.classList.add('fade-in');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // إعداد الفلاتر
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const allCards = document.querySelectorAll('.subject-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    allCards.forEach(card => {
+                        if (filter === 'all' || 
+                            card.dataset.difficulty === filter || 
+                            card.dataset.status === filter) {
+                            card.style.display = 'block';
+                            card.classList.add('fade-in');
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            document.getElementById('basicSubjectsCount').textContent = subjectsData.basic.length;
+            document.getElementById('educationalSubjectsCount').textContent = subjectsData.educational.length;
+            document.getElementById('totalSubjects').textContent = subjectsData.basic.length + subjectsData.educational.length;
+            
+            // حساب المواد المكتملة
+            let completedCount = 0;
+            [...subjectsData.basic, ...subjectsData.educational].forEach(subject => {
+                if (subject.status === 'completed') completedCount++;
+            });
+            
+            document.getElementById('completedSubjects').textContent = completedCount;
+            
+            // حساب متوسط التقدم
+            let totalProgress = 0;
+            let totalSubjects = 0;
+            
+            [...subjectsData.basic, ...subjectsData.educational].forEach(subject => {
+                totalProgress += subject.progress;
+                totalSubjects++;
+            });
+            
+            const averageProgress = Math.round(totalProgress / totalSubjects);
+            document.getElementById('progressPercentage').textContent = `${averageProgress}%`;
+        }
+
+        // إعداد نقرات المواد
+        function setupSubjectClicks() {
+            const subjectCards = document.querySelectorAll('.subject-card');
+            
+            subjectCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // منع النقر إذا تم النقر على زر
+                    if (!e.target.closest('button')) {
+                        const subjectId = parseInt(this.dataset.id);
+                        openLesson(subjectId);
+                    }
+                });
+            });
+        }
+
+        // دالة مساعدة لتفتيح اللون
+        function lightenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            
+            return `#${(
+                0x1000000 +
+                (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+                (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+                (B < 255 ? (B < 1 ? 0 : B) : 255)
+            )
+            .toString(16)
+            .slice(1)}`;
+        }
+    </script>
+</body>
+</html>

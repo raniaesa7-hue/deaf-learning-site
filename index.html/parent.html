@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ولي الأمر - منصة تعليم الأطفال الصم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تنسيقات خاصة بصفحة ولي الأمر */
+        .parent-header {
+            background: linear-gradient(to left, #e5a50a, #ffc107);
+            padding: 25px 30px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .parent-title {
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .parent-title i {
+            font-size: 36px;
+            background-color: rgba(255, 255, 255, 0.3);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .welcome-message {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .parent-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .parent-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* بطاقة الطفل */
+        .child-card {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 3px solid #ffc107;
+            margin-bottom: 30px;
+        }
+        
+        .child-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .child-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffc107, #ffb300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+        
+        .child-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .child-status {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .child-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .stat-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray-dark);
+            margin-top: 5px;
+        }
+        
+        /* قسم التقدم الدراسي */
+        .progress-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        
+        .progress-item:hover {
+            background: #e8f4ff;
+            transform: translateX(-5px);
+        }
+        
+        .subject-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+        
+        .subject-info {
+            flex: 1;
+        }
+        
+        .subject-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-medium);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        
+        .progress-percentage {
+            font-weight: 600;
+            color: var(--primary-blue);
+            min-width: 50px;
+            text-align: left;
+        }
+        
+        /* التقارير السلوكية */
+        .behavior-reports {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .reports-list {
+            margin-top: 20px;
+        }
+        
+        .report-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-right: 5px solid var(--primary-green);
+        }
+        
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .report-date {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+        
+        .report-teacher {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .report-metrics {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .metric {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .metric-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .metric-text {
+            font-size: 14px;
+        }
+        
+        .report-notes {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--gray-dark);
+            line-height: 1.5;
+        }
+        
+        /* الإنجازات */
+        .achievements-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .achievement-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        
+        .achievement-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .achievement-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        /* التواصل مع المعلم */
+        .communication-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .message-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--gray-medium);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+        }
+        
+        /* نصائح للوالدين */
+        .tips-section {
+            background: linear-gradient(135deg, #e6f4ea, #d4edda);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            border-right: 5px solid var(--primary-green);
+        }
+        
+        .tips-list {
+            margin-top: 20px;
+        }
+        
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .tip-icon {
+            color: var(--primary-green);
+            font-size: 20px;
+            margin-top: 3px;
+        }
+        
+        .tip-text {
+            flex: 1;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        /* تذييل الصفحة */
+        .parent-footer {
+            padding: 25px 30px;
+            border-top: 2px solid var(--gray-medium);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background-color: var(--gray-light);
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .parent-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .child-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .progress-items {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen fade-in">
+        <!-- رأس الصفحة -->
+        <header class="parent-header">
+            <div>
+                <h1 class="parent-title">
+                    <i class="fas fa-users"></i>
+                    <span>👨‍👩‍👧 ولي الأمر</span>
+                </h1>
+                <p class="welcome-message" id="welcomeMessage">
+                    نشكرك على دعم طفلك 🌟
+                </p>
+            </div>
+            
+            <div>
+                <button class="btn" onclick="downloadReport()">
+                    <i class="fas fa-download"></i>
+                    تقرير شهري
+                </button>
+            </div>
+        </header>
+        
+        <!-- محتوى الصفحة -->
+        <main class="parent-content">
+            <!-- معلومات الطفل -->
+            <section class="child-card">
+                <div class="child-header">
+                    <div class="child-avatar" id="childAvatar">
+                        👦
+                    </div>
+                    <div class="child-info">
+                        <h3 id="childName">أحمد محمد</h3>
+                        <span class="child-status" id="childStatus">نشط الآن</span>
+                    </div>
+                </div>
+                
+                <p style="color: var(--gray-dark); line-height: 1.6;">
+                    متابعة تقدم طفلك في رحلة التعلم وتقييم أدائه في مختلف المواد الدراسية
+                </p>
+                
+                <div class="child-stats">
+                    <div class="stat-box">
+                        <span class="stat-value" id="studyTime">3.5</span>
+                        <span class="stat-label">ساعات الدراسة</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="completedLessons">18</span>
+                        <span class="stat-label">درس مكتمل</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="achievementsCount">7</span>
+                        <span class="stat-label">إنجاز</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="attendanceRate">96%</span>
+                        <span class="stat-label">نسبة الحضور</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- التقدم الدراسي -->
+            <section class="progress-section">
+                <div class="progress-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        التقدم الدراسي
+                    </h2>
+                    <button class="btn btn-secondary" onclick="viewDetailedProgress()">
+                        <i class="fas fa-expand"></i>
+                        عرض التفاصيل
+                    </button>
+                </div>
+                
+                <div class="progress-items" id="progressItems">
+                    <!-- سيتم إضافة المواد ديناميكيًا -->
+                </div>
+            </section>
+            
+            <!-- التقارير السلوكية -->
+            <section class="behavior-reports">
+                <div class="progress-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-clipboard-check"></i>
+                        التقارير السلوكية
+                    </h2>
+                    <button class="btn btn-secondary" onclick="viewAllReports()">
+                        <i class="fas fa-list"></i>
+                        الكل
+                    </button>
+                </div>
+                
+                <div class="reports-list" id="behaviorReports">
+                    <!-- سيتم إضافة التقارير ديناميكيًا -->
+                </div>
+            </section>
+            
+            <!-- الإنجازات -->
+            <section class="achievements-section">
+                <div class="progress-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-trophy"></i>
+                        الإنجازات
+                    </h2>
+                    <span class="stat-value">7/12</span>
+                </div>
+                
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- سيتم إضافة الإنجازات ديناميكيًا -->
+                </div>
+            </section>
+            
+            <!-- نصائح للوالدين -->
+            <section class="tips-section">
+                <h2 class="section-title">
+                    <i class="fas fa-lightbulb"></i>
+                    نصائح للوالدين
+                </h2>
+                
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="tip-text">
+                            شجع طفلك على ممارسة الإشارات الجديدة يومياً لمدة 10 دقائق
+                        </div>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="tip-text">
+                            احرص على توفير بيئة هادئة وخالية من المشتتات أثناء الدراسة
+                        </div>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="tip-text">
+                            كافئ طفلك على إنجازاته الصغيرة لتحفيزه على الاستمرار
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- التواصل مع المعلم -->
+            <section class="communication-section">
+                <h2 class="section-title">
+                    <i class="fas fa-comments"></i>
+                    التواصل مع المعلم
+                </h2>
+                
+                <div class="message-form">
+                    <div class="form-group">
+                        <label class="form-label">الموضوع</label>
+                        <input type="text" class="form-input" id="messageSubject" placeholder="عنوان الرسالة">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">الرسالة</label>
+                        <textarea class="form-textarea" id="messageContent" placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="sendMessageToTeacher()" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال الرسالة
+                    </button>
+                </div>
+                
+                <div id="messageStatus" style="margin-top: 15px; text-align: center;"></div>
+            </section>
+        </main>
+        
+        <!-- تذييل الصفحة -->
+        <footer class="parent-footer">
+            <div>
+                <p>آخر تحديث: <strong id="lastUpdate">اليام 09:45 ص</strong></p>
+                <p>الجلسة التالية: <strong id="nextSession">غداً 10:00 ص</strong></p>
+            </div>
+            
+            <div class="quick-actions">
+                <button class="btn btn-secondary" onclick="scheduleMeeting()">
+                    <i class="fas fa-calendar-alt"></i>
+                    جدولة اجتماع
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </button>
+                <button class="btn" onclick="printReport()">
+                    <i class="fas fa-print"></i>
+                    طباعة التقرير
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script>
+        // بيانات الطفل والتقارير
+        const childData = {
+            name: "أحمد محمد",
+            avatar: "👦",
+            status: "نشط الآن",
+            studyTime: "3.5",
+            completedLessons: 18,
+            achievementsCount: 7,
+            attendanceRate: "96%",
+            lastUpdate: "اليوم 09:45 ص",
+            nextSession: "غداً 10:00 ص"
+        };
+
+        // بيانات التقدم الدراسي
+        const progressData = [
+            {
+                subject: "اللغة العربية",
+                icon: "📘",
+                progress: 85,
+                color: "#1a5fb4",
+                completed: 9,
+                total: 12
+            },
+            {
+                subject: "الرياضيات",
+                icon: "🧮",
+                progress: 92,
+                color: "#26a269",
+                completed: 10,
+                total: 15
+            },
+            {
+                subject: "العلوم",
+                icon: "🔬",
+                progress: 45,
+                color: "#c64600",
+                completed: 4,
+                total: 10
+            },
+            {
+                subject: "لغة الإشارة",
+                icon: "🤟",
+                progress: 100,
+                color: "#9141ac",
+                completed: 18,
+                total: 18
+            },
+            {
+                subject: "القيم والأخلاق",
+                icon: "❤️",
+                progress: 100,
+                color: "#dc143c",
+                completed: 8,
+                total: 8
+            }
+        ];
+
+        // بيانات التقارير السلوكية
+        const behaviorReports = [
+            {
+                id: 1,
+                date: "2024-01-15",
+                teacher: "أ. فاطمة",
+                subject: "اللغة العربية",
+                attention: "ممتاز",
+                interaction: "جيد",
+                persistence: "ممتاز",
+                notes: "الطالب متفاعل بشكل جيد، يظهر تحسناً ملحوظاً في نطق الحروف الجديدة."
+            },
+            {
+                id: 2,
+                date: "2024-01-10",
+                teacher: "أ. خالد",
+                subject: "الرياضيات",
+                attention: "ممتاز",
+                interaction: "ممتاز",
+                persistence: "جيد",
+                notes: "متميز في حل المسائل الحسابية، يحتاج إلى تحسين سرعة الحل."
+            },
+            {
+                id: 3,
+                date: "2024-01-05",
+                teacher: "أ. سارة",
+                subject: "لغة الإشارة",
+                attention: "ممتاز",
+                interaction: "ممتاز",
+                persistence: "ممتاز",
+                notes: "يتقن الإشارات الجديدة بسرعة فائقة، أداء متميز."
+            }
+        ];
+
+        // بيانات الإنجازات
+        const achievementsData = [
+            { id: 1, name: "المبتدئ", icon: "🎯", unlocked: true },
+            { id: 2, name: "5 دروس", icon: "⭐", unlocked: true },
+            { id: 3, name: "دقة 90%", icon: "🎯", unlocked: true },
+            { id: 4, name: "المتسابق", icon: "🚀", unlocked: true },
+            { id: 5, name: "10 دروس", icon: "📚", unlocked: true },
+            { id: 6, name: "البطل", icon: "👑", unlocked: false },
+            { id: 7, name: "المنتج", icon: "⚡", unlocked: true },
+            { id: 8, name: "20 درس", icon: "🏆", unlocked: false }
+        ];
+
+        // نصائح للوالدين
+        const parentTips = [
+            "خصص وقتاً يومياً لممارسة الإشارات مع طفلك",
+            "استخدم الإشارات في الحياة اليومية لتثبيت التعلم",
+            "شاهد مقاطع الفيديو التعليمية مع طفلك وناقشها",
+            "كافئ جهود طفلك وليس فقط النتائج",
+            "تواصل مع المعلم بانتظام لمتابعة التقدم",
+            "شارك طفلك قصص النجاح للأطفال الصم",
+            "احرص على الصحة البصرية لطفلك أثناء الدراسة"
+        ];
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadChildData();
+            loadProgressData();
+            loadBehaviorReports();
+            loadAchievements();
+            updateWelcomeMessage();
+            setupEventListeners();
+        });
+
+        // تحميل بيانات الطفل
+        function loadChildData() {
+            document.getElementById('childName').textContent = childData.name;
+            document.getElementById('childAvatar').textContent = childData.avatar;
+            document.getElementById('childStatus').textContent = childData.status;
+            document.getElementById('studyTime').textContent = childData.studyTime;
+            document.getElementById('completedLessons').textContent = childData.completedLessons;
+            document.getElementById('achievementsCount').textContent = childData.achievementsCount;
+            document.getElementById('attendanceRate').textContent = childData.attendanceRate;
+            document.getElementById('lastUpdate').textContent = childData.lastUpdate;
+            document.getElementById('nextSession').textContent = childData.nextSession;
+        }
+
+        // تحميل بيانات التقدم الدراسي
+        function loadProgressData() {
+            const progressContainer = document.getElementById('progressItems');
+            progressContainer.innerHTML = '';
+            
+            progressData.forEach(item => {
+                const progressItem = document.createElement('div');
+                progressItem.className = 'progress-item';
+                
+                progressItem.innerHTML = `
+                    <div class="subject-icon">${item.icon}</div>
+                    <div class="subject-info">
+                        <div class="subject-name">${item.subject}</div>
+                        <div class="progress-bar-container">
+                            <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                                <span>${item.completed}/${item.total} درس</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${item.progress}%; background: ${item.color};"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-percentage">${item.progress}%</div>
+                `;
+                
+                progressContainer.appendChild(progressItem);
+            });
+        }
+
+        // تحميل التقارير السلوكية
+        function loadBehaviorReports() {
+            const reportsContainer = document.getElementById('behaviorReports');
+            reportsContainer.innerHTML = '';
+            
+            behaviorReports.forEach(report => {
+                const reportCard = document.createElement('div');
+                reportCard.className = 'report-card';
+                
+                // تحديد لون الأيقونة بناءً على التقييم
+                const getRatingIcon = (rating) => {
+                    if (rating === 'ممتاز') return '⭐';
+                    if (rating === 'جيد') return '👍';
+                    return '🤝';
+                };
+                
+                reportCard.innerHTML = `
+                    <div class="report-header">
+                        <div class="report-teacher">${report.teacher} - ${report.subject}</div>
+                        <div class="report-date">${formatDate(report.date)}</div>
+                    </div>
+                    <div class="report-metrics">
+                        <div class="metric">
+                            <div class="metric-icon" style="background: #e6f4ea; color: #26a269;">
+                                ${getRatingIcon(report.attention)}
+                            </div>
+                            <div class="metric-text">
+                                <strong>الانتباه:</strong> ${report.attention}
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-icon" style="background: #e6f4ea; color: #26a269;">
+                                ${getRatingIcon(report.interaction)}
+                            </div>
+                            <div class="metric-text">
+                                <strong>التفاعل:</strong> ${report.interaction}
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-icon" style="background: #e6f4ea; color: #26a269;">
+                                ${getRatingIcon(report.persistence)}
+                            </div>
+                            <div class="metric-text">
+                                <strong>المثابرة:</strong> ${report.persistence}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="report-notes">
+                        <strong>ملاحظات المعلم:</strong> ${report.notes}
+                    </div>
+                `;
+                
+                reportsContainer.appendChild(reportCard);
+            });
+        }
+
+        // تحميل الإنجازات
+        function loadAchievements() {
+            const achievementsContainer = document.getElementById('achievementsGrid');
+            achievementsContainer.innerHTML = '';
+            
+            achievementsData.forEach(achievement => {
+                const achievementItem = document.createElement('div');
+                achievementItem.className = 'achievement-item';
+                achievementItem.style.opacity = achievement.unlocked ? '1' : '0.5';
+                
+                achievementItem.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-name">${achievement.name}</div>
+                `;
+                
+                if (!achievement.unlocked) {
+                    achievementItem.innerHTML += `
+                        <div style="margin-top: 5px;">
+                            <i class="fas fa-lock" style="font-size: 12px; color: var(--gray-dark);"></i>
+                        </div>
+                    `;
+                }
+                
+                achievementsContainer.appendChild(achievementItem);
+            });
+        }
+
+        // تحديث رسالة الترحيب
+        function updateWelcomeMessage() {
+            const hour = new Date().getHours();
+            let greeting = '';
+            
+            if (hour < 12) {
+                greeting = 'صباح الخير';
+            } else if (hour < 18) {
+                greeting = 'مساء الخير';
+            } else {
+                greeting = 'مساء الخير';
+            }
+            
+            const messages = [
+                `${greeting}! نشكرك على دعم طفلك 🌟`,
+                `أهلاً وسهلاً! طفلك يبلي حسناً 🎯`,
+                `متابعتك تجعل الفارق في تعلم طفلك ✨`,
+                `نشكر اهتمامك بمتابعة تقدم طفلك 📚`
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('welcomeMessage').textContent = randomMessage;
+        }
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // إضافة تأثيرات للعناصر
+            document.querySelectorAll('.progress-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(-5px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            document.querySelectorAll('.achievement-item').forEach(item => {
+                if (item.style.opacity === '1') {
+                    item.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-5px)';
+                    });
+                    
+                    item.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0)';
+                    });
+                }
+            });
+        }
+
+        // تحميل تقرير مفصل
+        function downloadReport() {
+            learningPlatform.showMessage('جاري إعداد التقرير الشهري...', 'info');
+            
+            setTimeout(() => {
+                const report = {
+                    child: childData,
+                    progress: progressData,
+                    behaviorReports: behaviorReports,
+                    achievements: achievementsData.filter(a => a.unlocked),
+                    generatedAt: new Date().toLocaleString('ar-SA'),
+                    tips: parentTips
+                };
+                
+                // حفظ التقرير في localStorage
+                localStorage.setItem('parentReport', JSON.stringify(report, null, 2));
+                
+                learningPlatform.showMessage('تم إعداد التقرير بنجاح!', 'success');
+                
+                // عرض خيارات التحميل
+                const download = confirm('هل تريد تحميل التقرير كملف PDF؟');
+                if (download) {
+                    simulatePDFDownload();
+                }
+            }, 2000);
+        }
+
+        // محاكاة تحميل PDF
+        function simulatePDFDownload() {
+            const status = document.getElementById('messageStatus');
+            status.innerHTML = '<div style="color: #26a269;"><i class="fas fa-spinner fa-spin"></i> جاري إنشاء ملف PDF...</div>';
+            
+            setTimeout(() => {
+                status.innerHTML = '<div style="color: #26a269;"><i class="fas fa-check-circle"></i> تم تحميل التقرير بنجاح!</div>';
+                
+                // تنظيف الرسالة بعد 3 ثواني
+                setTimeout(() => {
+                    status.innerHTML = '';
+                }, 3000);
+            }, 1500);
+        }
+
+        // إرسال رسالة للمعلم
+        function sendMessageToTeacher() {
+            const subject = document.getElementById('messageSubject').value.trim();
+            const content = document.getElementById('messageContent').value.trim();
+            const status = document.getElementById('messageStatus');
+            
+            if (!subject || !content) {
+                status.innerHTML = '<div style="color: #dc143c;">يرجى ملء جميع الحقول</div>';
+                return;
+            }
+            
+            status.innerHTML = '<div style="color: #1a5fb4;"><i class="fas fa-spinner fa-spin"></i> جاري إرسال الرسالة...</div>';
+            
+            // محاكاة إرسال الرسالة
+            setTimeout(() => {
+                // حفظ الرسالة في localStorage
+                const message = {
+                    subject: subject,
+                    content: content,
+                    date: new Date().toLocaleString('ar-SA'),
+                    status: 'مرسلة'
+                };
+                
+                const messages = JSON.parse(localStorage.getItem('parentMessages') || '[]');
+                messages.push(message);
+                localStorage.setItem('parentMessages', JSON.stringify(messages));
+                
+                // إظهار رسالة النجاح
+                status.innerHTML = '<div style="color: #26a269;"><i class="fas fa-check-circle"></i> تم إرسال الرسالة بنجاح!</div>';
+                
+                // تفريغ الحقول
+                document.getElementById('messageSubject').value = '';
+                document.getElementById('messageContent').value = '';
+                
+                // تنظيف الرسالة بعد 3 ثواني
+                setTimeout(() => {
+                    status.innerHTML = '';
+                }, 3000);
+            }, 1500);
+        }
+
+        // جدولة اجتماع
+        function scheduleMeeting() {
+            const date = prompt('أدخل تاريخ الاجتماع (YYYY-MM-DD):', new Date().toISOString().split('T')[0]);
+            const time = prompt('أدخل وقت الاجتماع (HH:MM):', '10:00');
+            
+            if (date && time) {
+                learningPlatform.showMessage(`تم جدولة اجتماع في ${date} الساعة ${time}`, 'success');
+                
+                // حفظ الموعد في localStorage
+                const meeting = { date, time, type: 'اجتماع مع ولي الأمر' };
+                const meetings = JSON.parse(localStorage.getItem('parentMeetings') || '[]');
+                meetings.push(meeting);
+                localStorage.setItem('parentMeetings', JSON.stringify(meetings));
+            }
+        }
+
+        // طباعة التقرير
+        function printReport() {
+            window.print();
+        }
+
+        // عرض التقدم التفصيلي
+        function viewDetailedProgress() {
+            let progressHTML = '<h3>التقدم التفصيلي</h3><br>';
+            
+            progressData.forEach(item => {
+                progressHTML += `
+                    <div style="margin-bottom: 15px;">
+                        <strong>${item.subject}:</strong> ${item.progress}% (${item.completed}/${item.total} درس)<br>
+                        <div style="width: 100%; height: 8px; background: #f0f0f0; border-radius: 4px; margin: 5px 0;">
+                            <div style="width: ${item.progress}%; height: 100%; background: ${item.color}; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            alert(progressHTML);
+        }
+
+        // عرض جميع التقارير
+        function viewAllReports() {
+            let reportsHTML = '<h3>جميع التقارير السلوكية</h3><br>';
+            
+            behaviorReports.forEach(report => {
+                reportsHTML += `
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                        <strong>${report.subject}</strong> - ${formatDate(report.date)}<br>

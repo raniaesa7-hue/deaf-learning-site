@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختيار الأفاتار - منصة تعليم الأطفال الصم</title>
+    <meta name="description" content="اختر شخصيتك المفضلة لتبدأ رحلة التعلم">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a5fb4 0%, #26a269 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+        
+        .screen {
+            background-color: rgba(255, 255, 255, 0.97);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        /* زر العودة */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background-color: #f0f7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a5fb4;
+            font-size: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(26, 95, 180, 0.15);
+            z-index: 10;
+        }
+        
+        .back-button:hover {
+            background-color: #1a5fb4;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* شريط التقدم */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #26a269, #1a5fb4);
+            width: 33%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-size: 15px;
+            color: #666;
+            margin-top: 8px;
+            text-align: right;
+        }
+        
+        /* عنوان الصفحة */
+        .page-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a5fb4;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .page-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        
+        /* قسم اختيار الأفاتار */
+        .avatar-selection {
+            margin: 40px 0;
+        }
+        
+        .avatar-category {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a5fb4;
+            margin-bottom: 25px;
+            text-align: right;
+            padding-right: 15px;
+            border-right: 4px solid #1a5fb4;
+        }
+        
+        .avatars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .avatar-item {
+            background-color: #f9f9f9;
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .avatar-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+            border-color: #c5d9f0;
+        }
+        
+        .avatar-item.selected {
+            border-color: #1a5fb4;
+            background-color: #f0f7ff;
+            box-shadow: 0 10px 20px rgba(26, 95, 180, 0.15);
+        }
+        
+        .avatar-item.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: #1a5fb4;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .avatar-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .avatar-item:hover .avatar-image {
+            transform: scale(1.1);
+        }
+        
+        .avatar-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        /* أفاتارات مخصصة */
+        .custom-avatar {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .custom-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .custom-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .color-picker {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .color-picker:hover {
+            transform: scale(1.1);
+            border-color: #ccc;
+        }
+        
+        .color-picker.selected {
+            border-color: #1a5fb4;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .color-name {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* معاينة الأفاتار */
+        .avatar-preview {
+            background: linear-gradient(135deg, #f0f7ff, #e6f4ea);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            border: 2px dashed #c5d9f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+        }
+        
+        .preview-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a5fb4;
+            margin-bottom: 20px;
+        }
+        
+        .preview-avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #1a5fb4, #26a269);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 70px;
+            color: white;
+            transition: all 0.5s;
+        }
+        
+        .preview-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .preview-type {
+            font-size: 16px;
+            color: #666;
+            background-color: #e9ecef;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        /* أزرار التنقل */
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-button {
+            background: linear-gradient(to left, #1a5fb4, #26a269);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(26, 95, 180, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 180px;
+            justify-content: center;
+        }
+        
+        .nav-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(26, 95, 180, 0.4);
+        }
+        
+        .nav-button:active {
+            transform: translateY(0);
+        }
+        
+        .nav-button.secondary {
+            background: linear-gradient(to left, #6c757d, #495057);
+        }
+        
+        .nav-button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* رسائل التحذير */
+        .message {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+        
+        .info-message {
+            background-color: #e7f3ff;
+            color: #1a5fb4;
+            border-right: 4px solid #1a5fb4;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .screen {
+                padding: 30px 20px;
+            }
+            
+            .page-title {
+                font-size: 28px;
+            }
+            
+            .page-subtitle {
+                font-size: 16px;
+            }
+            
+            .avatars-container {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 20px;
+            }
+            
+            .avatar-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-button {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .screen {
+                padding: 25px 15px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .category-title {
+                font-size: 20px;
+            }
+            
+            .avatars-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .avatar-item {
+                padding: 15px;
+            }
+        }
+        
+        /* رسوم متحركة */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        .pulse {
+            animation: pulse 3s infinite;
+        }
+        
+        /* تأثيرات للصفحة */
+        .decoration {
+            position: absolute;
+            z-index: -1;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            right: 5%;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .decoration-2 {
+            bottom: 15%;
+            left: 10%;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <!-- عناصر زخرفية -->
+    <div class="decoration decoration-1"></div>
+    <div class="decoration decoration-2"></div>
+    
+    <div class="screen fade-in">
+        <!-- زر العودة -->
+        <a href="login.html" class="back-button">
+            <i class="fas fa-arrow-right"></i>
+        </a>
+        
+        <!-- شريط التقدم -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text">الخطوة 1 من 3: اختيار الأفاتار</div>
+        
+        <!-- عنوان الصفحة -->
+        <h1 class="page-title">اختار شكلك المفضل 👦👧</h1>
+        <p class="page-subtitle">
+            اختر الشخصية التي تريد أن تمثلك في رحلة التعلم. يمكنك أيضًا تخصيص مظهرها بالألوان المفضلة لديك!
+        </p>
+        
+        <!-- رسائل المعلومات -->
+        <div id="infoMessage" class="message info-message">
+            <i class="fas fa-info-circle"></i> اختر شخصيتك المفضلة بالنقر عليها، ثم اضغط على "متابعة"
+        </div>
+        
+        <!-- معاينة الأفاتار -->
+        <div class="avatar-preview">
+            <div class="preview-title">شكلك سيكون:</div>
+            <div class="preview-avatar" id="previewAvatar">
+                👦
+            </div>
+            <div class="preview-name" id="previewName">لم يتم الاختيار بعد</div>
+            <div class="preview-type" id="previewType">...</div>
+        </div>
+        
+        <!-- قسم اختيار الأفاتار -->
+        <div class="avatar-selection">
+            <!-- فئة الأولاد -->
+            <div class="avatar-category">
+                <h2 class="category-title">شخصيات أولاد</h2>
+                <div class="avatars-container" id="boysAvatars">
+                    <!-- سيتم إضافة الأفاتارات ديناميكيًا -->
+                </div>
+            </div>
+            
+            <!-- فئة البنات -->
+            <div class="avatar-category">
+                <h2 class="category-title">شخصيات بنات</h2>
+                <div class="avatars-container" id="girlsAvatars">
+                    <!-- سيتم إضافة الأفاتارات ديناميكيًا -->
+                </div>
+            </div>
+            
+            <!-- فئة الحيوانات -->
+            <div class="avatar-category">
+                <h2 class="category-title">شخصيات حيوانات</h2>
+                <div class="avatars-container" id="animalsAvatars">
+                    <!-- سيتم إضافة الأفاتارات ديناميكيًا -->
+                </div>
+            </div>
+            
+            <!-- تخصيص الأفاتار -->
+            <div class="custom-avatar">
+                <h2 class="category-title">تخصيص لون الشخصية</h2>
+                <div class="custom-options">
+                    <div class="custom-option">
+                        <div class="color-picker" style="background-color: #1a5fb4;" onclick="selectColor('#1a5fb4', 'أزرق')"></div>
+                        <div class="color-name">أزرق</div>
+                    </div>
+                    <div class="custom-option">
+                        <div class="color-picker" style="background-color: #26a269;" onclick="selectColor('#26a269', 'أخضر')"></div>
+                        <div class="color-name">أخضر</div>
+                    </div>
+                    <div class="custom-option">
+                        <div class="color-picker" style="background-color: #9141ac;" onclick="selectColor('#9141ac', 'بنفسجي')"></div>
+                        <div class="color-name">بنفسجي</div>
+                    </div>
+                    <div class="custom-option">
+                        <div class="color-picker" style="background-color: #e5a50a;" onclick="selectColor('#e5a50a', 'ذهبي')"></div>
+                        <div class="color-name">ذهبي</div>
+                    </div>
+                    <div class="custom-option">
+                        <div class="color-picker" style="background-color: #c64600;" onclick="selectColor('#c64600', 'برتقالي')"></div>
+                        <div class="color-name">برتقالي</div>
+                    </div>
+                    <div class="custom-option">
+                        <div class="color-picker" style="background-color: #dc143c;" onclick="selectColor('#dc143c', 'أحمر')"></div>
+                        <div class="color-name">أحمر</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- أزرار التنقل -->
+        <div class="navigation-buttons">
+            <button class="nav-button secondary" onclick="goBack()">
+                <i class="fas fa-arrow-right"></i>
+                العودة
+            </button>
+            <button class="nav-button" id="continueButton" onclick="continueToNext()" disabled>
+                <i class="fas fa-arrow-left"></i>
+                متابعة
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأفاتارات المتاحة
+        const avatars = {
+            boys: [
+                { id: 1, name: "أحمد", emoji: "👦", color: "#1a5fb4", image: "boy1.png" },
+                { id: 2, name: "عمر", emoji: "🧒", color: "#26a269", image: "boy2.png" },
+                { id: 3, name: "خالد", emoji: "👨‍🎓", color: "#9141ac", image: "boy3.png" },
+                { id: 4, name: "محمود", emoji: "🦸‍♂️", color: "#e5a50a", image: "boy4.png" }
+            ],
+            girls: [
+                { id: 5, name: "سارة", emoji: "👧", color: "#dc143c", image: "girl1.png" },
+                { id: 6, name: "فاطمة", emoji: "🧑", color: "#9141ac", image: "girl2.png" },
+                { id: 7, name: "لينا", emoji: "👩‍🎓", color: "#1a5fb4", image: "girl3.png" },
+                { id: 8, name: "ياسمين", emoji: "🦸‍♀️", color: "#26a269", image: "girl4.png" }
+            ],
+            animals: [
+                { id: 9, name: "الأسد", emoji: "🦁", color: "#e5a50a", image: "lion.png" },
+                { id: 10, name: "الدب", emoji: "🐻", color: "#c64600", image: "bear.png" },
+                { id: 11, name: "القطة", emoji: "🐱", color: "#9141ac", image: "cat.png" },
+                { id: 12, name: "الأرنب", emoji: "🐰", color: "#ffffff", image: "rabbit.png" }
+            ]
+        };
+        
+        let selectedAvatar = null;
+        let selectedColor = '#1a5fb4';
+        let selectedColorName = 'أزرق';
+        let userName = '';
+        
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // جلب اسم المستخدم من التخزين المحلي
+            userName = localStorage.getItem('currentUserName') || 'صديقنا';
+            
+            // تحميل الأفاتارات
+            loadAvatars();
+            
+            // عرض رسالة الترحيب
+            showMessage(`مرحباً ${userName}! اختر شخصيتك المفضلة`, 3000);
+            
+            // تحديث معاينة الأفاتار
+            updateAvatarPreview();
+            
+            // تعطيل زر المتابعة حتى يتم اختيار أفاتار
+            document.getElementById('continueButton').disabled = true;
+            
+            // إضافة تأثير للأفاتار عند التحميل
+            setTimeout(() => {
+                const avatarItems = document.querySelectorAll('.avatar-item');
+                avatarItems.forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.1}s`;
+                    item.classList.add('fade-in');
+                });
+            }, 500);
+        });
+        
+        // تحميل الأفاتارات في الواجهة
+        function loadAvatars() {
+            // تحميل أفاتارات الأولاد
+            const boysContainer = document.getElementById('boysAvatars');
+            avatars.boys.forEach(avatar => {
+                boysContainer.appendChild(createAvatarElement(avatar));
+            });
+            
+            // تحميل أفاتارات البنات
+            const girlsContainer = document.getElementById('girlsAvatars');
+            avatars.girls.forEach(avatar => {
+                girlsContainer.appendChild(createAvatarElement(avatar));
+            });
+            
+            // تحميل أفاتارات الحيوانات
+            const animalsContainer = document.getElementById('animalsAvatars');
+            avatars.animals.forEach(avatar => {
+                animalsContainer.appendChild(createAvatarElement(avatar));
+            });
+        }
+        
+        // إنشاء عنصر أفاتار
+        function createAvatarElement(avatar) {
+            const avatarElement = document.createElement('div');
+            avatarElement.className = 'avatar-item';
+            avatarElement.id = `avatar-${avatar.id}`;
+            avatarElement.dataset.avatarId = avatar.id;
+            
+            // استخدام صورة افتراضية إذا لم تكن الصورة موجودة
+            const avatarImage = avatar.image ? 
+                `<img src="images/${avatar.image}" class="avatar-image" alt="${avatar.name}">` :
+                `<div class="avatar-image" style="background-color: ${avatar.color}; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 50px; color: white;">${avatar.emoji}</div>`;
+            
+            avatarElement.innerHTML = `
+                ${avatarImage}
+                <div class="avatar-name">${avatar.name}</div>
+            `;
+            
+            // إضافة حدث النقر
+            avatarElement.addEventListener('click', function() {
+                selectAvatar(avatar);
+            });
+            
+            return avatarElement;
+        }
+        
+        // اختيار أفاتار
+        function selectAvatar(avatar) {
+            // إزالة التحديد من جميع الأفاتارات
+            document.querySelectorAll('.avatar-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // إضافة التحديد للأفاتار المختار
+            const selectedElement = document.getElementById(`avatar-${avatar.id}`);
+            selectedElement.classList.add('selected');
+            
+            // حفظ الأفاتار المختار
+            selectedAvatar = avatar;
+            
+            // تحديث المعاينة
+            updateAvatarPreview();
+            
+            // تمكين زر المتابعة
+            document.getElementById('continueButton').disabled = false;
+            
+            // عرض رسالة تأكيد
+            showMessage(`رائع! اخترت ${avatar.name} كشخصيتك`, 2000);
+            
+            // إضافة تأثير للعنصر المختار
+            selectedElement.classList.add('pulse');
+            setTimeout(() => {
+                selectedElement.classList.remove('pulse');
+            }, 1000);
+        }
+        
+        // اختيار لون
+        function selectColor(color, colorName) {
+            selectedColor = color;
+            selectedColorName = colorName;
+            
+            // إزالة التحديد من جميع الألوان
+            document.querySelectorAll('.color-picker').forEach(picker => {
+                picker.classList.remove('selected');
+            });
+            
+            // إضافة التحديد للون المختار
+            event.currentTarget.classList.add('selected');
+            
+            // تحديث المعاينة إذا كان هناك أفاتار مختار
+            if (selectedAvatar) {
+                updateAvatarPreview();
+                showMessage(`لون الشخصية الآن ${colorName}`, 1500);
+            }
+        }
+        
+        // تحديث معاينة الأفاتار
+        function updateAvatarPreview() {
+            const previewAvatar = document.getElementById('previewAvatar');
+            const previewName = document.getElementById('previewName');
+            const previewType = document.getElementById('previewType');
+            
+            if (selectedAvatar) {
+                // تحديث المعاينة بناءً على الأفاتار المختار
+                previewAvatar.innerHTML = selectedAvatar.emoji;
+                previewAvatar.style.background = `linear-gradient(135deg, ${selectedColor}, ${adjustColor(selectedColor, 40)})`;
+                previewName.textContent = `${userName} (${selectedAvatar.name})`;
+                
+                // تحديد نوع الشخصية
+                let type = 'شخصية افتراضية';
+                if (avatars.boys.some(a => a.id === selectedAvatar.id)) type = 'ولد';
+                else if (avatars.girls.some(a => a.id === selectedAvatar.id)) type = 'بنت';
+                else if (avatars.animals.some(a => a.id === selectedAvatar.id)) type = 'حيوان';
+                
+                previewType.textContent = `${type} - اللون: ${selectedColorName}`;
+                
+                // إضافة تأثير للمعاينة
+                previewAvatar.classList.add('bounce');
+                setTimeout(() => {
+                    previewAvatar.classList.remove('bounce');
+                }, 1000);
+            } else {
+                // معاينة افتراضية
+                previewAvatar.innerHTML = '👤';
+                previewAvatar.style.background = `linear-gradient(135deg, #cccccc, #999999)`;
+                previewName.textContent = 'لم يتم الاختيار بعد';
+                previewType.textContent = 'اختر شخصية لترى المعاينة';
+            }
+        }
+        
+        // عرض رسالة
+        function showMessage(text, duration = 3000) {
+            const messageElement = document.getElementById('infoMessage');
+            messageElement.innerHTML = `<i class="fas fa-info-circle"></i> ${text}`;
+            messageElement.style.display = 'block';
+            
+            // إخفاء الرسالة بعد المدة المحددة
+            setTimeout(() => {
+                messageElement.style.display = 'none';
+            }, duration);
+        }
+        
+        // الانتقال للخلف
+        function goBack() {
+            window.location.href = 'login.html';
+        }
+        
+        // المتابعة للخطوة التالية
+        function continueToNext() {
+            if (!selectedAvatar) {
+                showMessage('يرجى اختيار شخصية أولاً', 3000);
+                return;
+            }
+            
+            // حفظ الأفاتار المختار في التخزين المحلي
+            localStorage.setItem('selectedAvatar', JSON.stringify(selectedAvatar));
+            localStorage.setItem('selectedColor', selectedColor);
+            localStorage.setItem('selectedColorName', selectedColorName);
+            
+            // تحديث شريط التقدم
+            document.getElementById('progressFill').style.width = '66%';
+            
+            // عرض رسالة النجاح
+            showMessage(`تم حفظ اختيارك بنجاح! جاري التوجيه...`, 2000);
+            
+            // تعطيل الأزرار أثناء التوجيه
+            document.querySelectorAll('.nav-button').forEach(button => {
+                button.disabled = true;
+            });
+            
+            // الانتقال للصفحة التالية بعد تأخير قصير
+            setTimeout(() => {
+                window.location.href = 'level-selection.html';
+            }, 2000);
+        }
+        
+        // دالة مساعدة لتعديل اللون (جعل أغمق أو أفتح)
+        function adjustColor(color, amount) {
+            // في تطبيق حقيقي، قد نستخدم مكتبة لمعالجة الألوان
+            // هنا نعيد نفس اللون مع تعديل بسيط للعرض التوضيحي
+            return color;
+        }
+    </script>
+</body>
+</html>

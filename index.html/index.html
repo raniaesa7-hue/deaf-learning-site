@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تعليم الأطفال الصم - لنتعلم معًا</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تنسيقات خاصة بالصفحة الرئيسية */
+        .home-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 80px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        .welcome-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .welcome-title span {
+            color: var(--primary-green);
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: var(--gray-dark);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+            width: 100%;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .feature-description {
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="screen fade-in">
+        <div class="home-container">
+            <div class="logo">
+                <i class="fas fa-hands"></i>
+            </div>
+            
+            <h1 class="welcome-title">لنتعلم <span>معًا</span></h1>
+            
+            <p class="subtitle">
+                منصة تعليمية تفاعلية متكاملة مصممة خصيصًا للأطفال الصم، 
+                نقدم دروسًا تعليمية ممتعة بلغة الإشارة العربية
+            </p>
+            
+            <a href="login.html" class="btn btn-large">
+                <i class="fas fa-play-circle"></i>
+                ابدأ الرحلة التعليمية
+            </a>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sign-language"></i>
+                    </div>
+                    <h3 class="feature-title">لغة الإشارة العربية</h3>
+                    <p class="feature-description">
+                        تعلم بلغة الإشارة العربية المعتمدة مع دروس مصورة عالية الجودة
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="feature-title">ألعاب تفاعلية</h3>
+                    <p class="feature-description">
+                        ألعاب تعليمية ممتعة تعزز المهارات التعليمية للطفل
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">تتبع التقدم</h3>
+                    <p class="feature-description">
+                        تقارير مفصلة لتتبع تقدم الطفل في رحلة التعلم
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

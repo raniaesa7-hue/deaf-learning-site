@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الألعاب التعليمية - منصة تعليم الأطفال الصم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .game-container {
+            padding: 30px;
+        }
+        
+        .game-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .game-title {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .game-description {
+            color: var(--gray-dark);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            min-width: 150px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--gray-dark);
+            font-size: 14px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .game-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .game-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            color: var(--white);
+        }
+        
+        .game-content {
+            padding: 25px;
+        }
+        
+        .game-name {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .game-desc {
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .game-difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #e6f4ea;
+            color: var(--primary-green);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .game-footer {
+            margin-top: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="screen fade-in">
+        <div class="game-container">
+            <div class="game-header">
+                <h1 class="game-title">🎮 الألعاب التعليمية</h1>
+                <p class="game-description">
+                    العب وتعلم مع ألعاب تفاعلية مصممة خصيصاً لتعزيز مهارات لغة الإشارة
+                </p>
+            </div>
+            
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="gameScore">1500</span>
+                    <span class="stat-label">النقاط</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="gamesPlayed">12</span>
+                    <span class="stat-label">الألعاب المكتملة</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="streak">5</span>
+                    <span class="stat-label">متتالية الفوز</span>
+                </div>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card" onclick="startGame('matching')">
+                    <div class="game-image">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-name">مطابقة الإشارات</h3>
+                        <p class="game-desc">
+                            طابق الإشارات مع الكلمات الصحيحة في أقصر وقت ممكن
+                        </p>
+                        <span class="game-difficulty">سهل</span>
+                    </div>
+                </div>
+                
+                <div class="game-card" onclick="startGame('memory')">
+                    <div class="game-image">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-name">لعبة الذاكرة</h3>
+                        <p class="game-desc">
+                            اقلب البطاقات وابحث عن الأزواج المتطابقة
+                        </p>
+                        <span class="game-difficulty">متوسط</span>
+                    </div>
+                </div>
+                
+                <div class="game-card" onclick="startGame('imitation')">
+                    <div class="game-image">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-name">تقليد الإشارات</

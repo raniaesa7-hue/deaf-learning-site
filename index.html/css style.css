@@ -1,0 +1,818 @@
+/* =========================================== */
+/* ملف CSS الرئيسي - منصة تعليم الأطفال الصم */
+/* =========================================== */
+
+/* الخط العربي المحسن */
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+
+:root {
+  /* نظام الألوان الرئيسي */
+  --primary-yellow: #FFF9C4;
+  --secondary-yellow: #FFFDE7;
+  --dark-yellow: #FFF59D;
+  --primary-orange: #FF9800;
+  --secondary-orange: #FB8C00;
+  --dark-orange: #F57C00;
+  --primary-black: #000000;
+  --secondary-black: #212121;
+  --light-gray: #F5F5F5;
+  --medium-gray: #E0E0E0;
+  --dark-gray: #757575;
+  --success-green: #4CAF50;
+  --info-blue: #2196F3;
+  --warning-red: #F44336;
+  
+  /* تأثيرات الظلال */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.15);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.2);
+  --shadow-xl: 0 12px 48px rgba(0,0,0,0.25);
+  
+  /* الأنيميشن */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  
+  /* الزوايا المستديرة */
+  --radius-sm: 8px;
+  --radius-md: 15px;
+  --radius-lg: 25px;
+  --radius-xl: 35px;
+  --radius-full: 50%;
+}
+
+/* =========================================== */
+/* إعدادات عامة */
+/* =========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Almarai', 'Tajawal', Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FFF9C4 0%, #FFECB3 100%);
+  color: var(--primary-black);
+  text-align: center;
+  line-height: 1.6;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* تأثيرات الخلفية الديناميكية */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 193, 7, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 152, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 235, 59, 0.1) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* =========================================== */
+/* الحاوية الرئيسية لكل شاشة */
+/* =========================================== */
+
+.screen {
+  background-color: var(--secondary-yellow);
+  padding: 60px 45px;
+  border-radius: var(--radius-xl);
+  width: 90%;
+  max-width: 580px;
+  box-shadow: 
+    var(--shadow-xl),
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+  animation: screenFadeIn 0.8s ease-out;
+  transition: all var(--transition-medium);
+}
+
+.screen:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    var(--shadow-xl),
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    inset 0 4px 8px rgba(255, 255, 255, 0.6);
+}
+
+/* تأثير الحواف */
+.screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--primary-orange) 0%, 
+    #FFB300 25%, 
+    #FFCA28 50%, 
+    #FFB300 75%, 
+    var(--primary-orange) 100%);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+/* أنيميشن دخول الشاشة */
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================== */
+/* النصوص والعناوين */
+/* =========================================== */
+
+h1, h2, h3, h4 {
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 25px;
+  color: var(--primary-black);
+  position: relative;
+  padding-bottom: 15px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--primary-orange) 0%, 
+    #FFB300 50%, 
+    var(--primary-orange) 100%);
+  border-radius: 2px;
+}
+
+h2 {
+  font-size: 2rem;
+  color: var(--secondary-black);
+}
+
+h2::before {
+  content: '';
+  display: inline-block;
+  margin-left: 10px;
+  width: 24px;
+  height: 24px;
+  background-color: var(--primary-orange);
+  border-radius: var(--radius-full);
+  vertical-align: middle;
+  animation: pulse 2s infinite;
+}
+
+h3 {
+  font-size: 1.75rem;
+  color: var(--secondary-black);
+  border-right: 4px solid var(--primary-orange);
+  padding-right: 15px;
+}
+
+p {
+  font-size: 1.25rem;
+  margin-bottom: 30px;
+  color: var(--secondary-black);
+  line-height: 1.8;
+}
+
+/* تأثير النبض */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* =========================================== */
+/* الأزرار - تصميم متكامل */
+/* =========================================== */
+
+button, .btn {
+  background: linear-gradient(135deg, 
+    var(--primary-orange) 0%, 
+    var(--secondary-orange) 100%);
+  color: var(--primary-black);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 18px 40px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 12px;
+  transition: all var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 180px;
+  box-shadow: 
+    0 4px 15px rgba(255, 152, 0, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.5px;
+}
+
+/* تأثير الضوء على الزر */
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+/* تأثيرات الزر */
+button:hover {
+  transform: translateY(-6px) scale(1.05);
+  background: linear-gradient(135deg, 
+    var(--secondary-orange) 0%, 
+    var(--dark-orange) 100%);
+  box-shadow: 
+    0 8px 25px rgba(255, 152, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+button:active {
+  transform: translateY(-2px) scale(1.02);
+  transition: all 0.1s ease;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* أيقونات الأزرار */
+button i {
+  font-size: 1.4rem;
+  transition: transform var(--transition-medium);
+}
+
+button:hover i {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* أنواع مختلفة من الأزرار */
+.btn-primary {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2E7D32, #1B5E20);
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #2196F3, #0D47A1);
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #0D47A1, #0D47A1);
+  box-shadow: 0 8px 25px rgba(33, 150, 243, 0.4);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #F44336, #C62828);
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #C62828, #B71C1C);
+  box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+}
+
+.btn-small {
+  padding: 12px 24px;
+  font-size: 1rem;
+  min-width: 120px;
+}
+
+.btn-large {
+  padding: 22px 50px;
+  font-size: 1.5rem;
+  min-width: 220px;
+}
+
+.btn-full {
+  width: 100%;
+  margin: 15px 0;
+}
+
+/* =========================================== */
+/* المدخلات والنماذج */
+/* =========================================== */
+
+input, select, textarea {
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 1.1rem;
+  font-family: 'Almarai', sans-serif;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--medium-gray);
+  margin-bottom: 25px;
+  text-align: right;
+  background-color: white;
+  transition: all var(--transition-medium);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* تأثير التركيز */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-orange);
+  box-shadow: 
+    0 0 0 3px rgba(255, 152, 0, 0.1),
+    inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+/* العناصر النائبة */
+::placeholder {
+  color: var(--dark-gray);
+  opacity: 0.7;
+}
+
+/* المجموعات */
+.form-group {
+  margin-bottom: 30px;
+  text-align: right;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--secondary-black);
+  font-size: 1.1rem;
+}
+
+/* =========================================== */
+/* الأفاتارات - تصميم مطور */
+/* =========================================== */
+
+.avatars-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.avatar-item {
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  background: white;
+  box-shadow: var(--shadow-md);
+}
+
+.avatar-item:hover {
+  transform: translateY(-10px) scale(1.1);
+  box-shadow: var(--shadow-lg);
+}
+
+.avatar-item.selected {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 
+    0 0 0 3px var(--primary-orange),
+    var(--shadow-md);
+  background: linear-gradient(135deg, #FFF9C4, #FFECB3);
+}
+
+.avatar-image {
+  width: 140px;
+  height: 140px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  border: 3px solid transparent;
+  transition: all var(--transition-medium);
+}
+
+.avatar-item:hover .avatar-image {
+  border-color: var(--primary-orange);
+  transform: rotate(5deg);
+}
+
+.avatar-name {
+  margin-top: 15px;
+  font-weight: 700;
+  color: var(--secondary-black);
+  font-size: 1.2rem;
+}
+
+/* تأثير الأفاتار المحدد */
+.avatar-item.selected::after {
+  content: '✓';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 40px;
+  height: 40px;
+  background: var(--primary-orange);
+  color: white;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: var(--shadow-sm);
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(10deg);
+  }
+}
+
+/* =========================================== */
+/* البطاقات والعناصر التفاعلية */
+/* =========================================== */
+
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  margin: 20px 0;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-medium);
+  border: 2px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-orange);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.8rem;
+}
+
+/* =========================================== */
+/* أشرطة التقدم */
+/* =========================================== */
+
+.progress-container {
+  width: 100%;
+  background: var(--light-gray);
+  border-radius: var(--radius-full);
+  height: 12px;
+  overflow: hidden;
+  margin: 20px 0;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, 
+    var(--primary-orange) 0%, 
+    #FFB300 50%, 
+    var(--primary-orange) 100%);
+  border-radius: var(--radius-full);
+  transition: width 1s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+/* تأثير الوميض */
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* =========================================== */
+/* الرسائل والإشعارات */
+/* =========================================== */
+
+.message {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  margin: 20px 0;
+  text-align: center;
+  font-weight: 500;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-success {
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  border-right: 4px solid var(--success-green);
+  color: #2E7D32;
+}
+
+.message-info {
+  background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+  border-right: 4px solid var(--info-blue);
+  color: #1565C0;
+}
+
+.message-warning {
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+  border-right: 4px solid var(--warning-red);
+  color: #E65100;
+}
+
+/* =========================================== */
+/* قوائم التنقل */
+/* =========================================== */
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.nav-item {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: right;
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-item:hover {
+  transform: translateX(-10px);
+  border-color: var(--primary-orange);
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================== */
+/* تصميم متجاوب */
+/* =========================================== */
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  
+  .screen {
+    padding: 40px 25px;
+    width: 95%;
+    border-radius: var(--radius-lg);
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.75rem;
+  }
+  
+  h3 {
+    font-size: 1.5rem;
+  }
+  
+  button {
+    padding: 16px 30px;
+    font-size: 1.1rem;
+    min-width: 160px;
+  }
+  
+  .avatar-image {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .avatars-container {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .screen {
+    padding: 30px 20px;
+  }
+  
+  h1 {
+    font-size: 1.75rem;
+  }
+  
+  button {
+    padding: 14px 25px;
+    font-size: 1rem;
+    min-width: 140px;
+    margin: 8px;
+  }
+  
+  .avatar-image {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .avatars-container {
+    gap: 15px;
+  }
+}
+
+/* =========================================== */
+/* تأثيرات خاصة للمنصة التعليمية */
+/* =========================================== */
+
+/* تأثير الإشارة */
+.sign-language-effect {
+  position: relative;
+  display: inline-block;
+  animation: handWave 2s infinite;
+}
+
+@keyframes handWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(15deg);
+  }
+  75% {
+    transform: rotate(-15deg);
+  }
+}
+
+/* تأثير التعليم */
+.learning-pulse {
+  animation: learningPulse 3s infinite;
+}
+
+@keyframes learningPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* تأثير النجاح */
+.success-bounce {
+  animation: successBounce 0.8s ease;
+}
+
+@keyframes successBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  70% {
+    transform: scale(1.1);
+  }
+}
+
+/* =========================================== */
+/* أداة التمرير */
+/* =========================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary-yellow);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--primary-orange), var(--secondary-orange));
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(var(--secondary-orange), var(--dark-orange));
+}
+
+/* =========================================== */
+/* الطباعة */
+/* =========================================== */
+
+@media print {
+  body {
+    background: white !important;
+  }
+  
+  .screen {
+    box-shadow: none !important;
+    border: 2px solid #000 !important;
+  }
+  
+  button {
+    display: none !important;
+  }
+}

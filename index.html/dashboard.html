@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية - منصة تعليم الأطفال الصم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(to left, var(--primary-blue), var(--primary-green));
+            padding: 25px 30px;
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--white), #f0f0f0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-details h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .user-details p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .dashboard-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .main-actions {
+            background-color: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .action-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-blue);
+        }
+        
+        .action-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        
+        .action-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .action-description {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+        
+        .progress-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: var(--border-radius);
+            padding: 25px;
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+        
+        .progress-item {
+            margin-bottom: 20px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--white);
+            border-radius: 5px;
+        }
+        
+        .dashboard-footer {
+            padding: 25px 30px;
+            border-top: 2px solid var(--gray-medium);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background-color: var(--gray-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="screen fade-in">
+        <header class="dashboard-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">
+                    👦
+                </div>
+                <div class="user-details">
+                    <h1 id="welcome">مرحباً، صديقنا!</h1>
+                    <p>استمر في التعلم، أنت تبدو رائعاً اليوم!</p>
+                </div>
+            </div>
+            
+            <div>
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </a>
+            </div>
+        </header>
+        
+        <main class="dashboard-content">
+            <section class="main-actions">
+                <h2 class="section-title">
+                    <i class="fas fa-bolt"></i>
+                    ماذا تريد أن تفعل اليوم؟
+                </h2>
+                
+                <div class="action-grid">
+                    <a href="subjects.html" class="action-card">
+                        <div class="action-icon">📘</div>
+                        <div class="action-title">المواد الدراسية</div>
+                        <div class="action-description">تعلم دروس جديدة بلغة الإشارة</div>
+                    </a>
+                    
+                    <a href="game.html" class="action-card">
+                        <div class="action-icon">🎮</div>
+                        <div class="action-title">الألعاب التعليمية</div>
+                        <div class="action-description">العاب تفاعلية لتقوية المهارات</div>
+                    </a>
+                    
+                    <a href="#" class="action-card">
+                        <div class="action-icon">👩‍🏫</div>
+                        <div class="action-title">التواصل مع المعلم</div>
+                        <div class="action-description">حلقات دراسية مباشرة ورسائل</div>
+                    </a>
+                    
+                    <a href="#" class="action-card">
+                        <div class="action-icon">👨‍👩‍👧‍👦</div>
+                        <div class="action-title">ولي الأمر</div>
+                        <div class="action-description">تقارير التقدم والتواصل مع الأسرة</div>
+                    </a>
+                </div>
+            </section>
+            
+            <aside>
+                <div class="progress-card">
+                    <h3 style="margin-bottom: 20px;">
+                        <i class="fas fa-chart-line"></i> تقدمي هذا الأسبوع
+                    </h3>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>اللغة العربية</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>الرياضيات</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>لغة الإشارة</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+        
+        <footer class="dashboard-footer">
+            <div>
+                <p>يومك الدراسي: <strong>3 ساعات و 20 دقيقة</strong></p>
+                <p>النقاط: <strong>1,250 نقطة</strong></p>
+            </div>
+            
+            <div>
+                <button class="btn" onclick="learningPlatform.showMessage('تم حفظ التقدم', 'success')">
+                    <i class="fas fa-save"></i>
+                    حفظ التقدم
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

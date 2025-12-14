@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - منصة تعليم الأطفال الصم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .login-logo {
+            font-size: 70px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .login-title {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .login-subtitle {
+            color: var(--gray-dark);
+            font-size: 18px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid var(--gray-medium);
+            border-radius: 12px;
+            background: var(--gray-light);
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+        }
+        
+        .user-type {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .user-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid var(--gray-medium);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .user-option.active {
+            border-color: var(--primary-blue);
+            background: #f0f7ff;
+        }
+        
+        .user-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="screen fade-in">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-hands"></i>
+                </div>
+                <h1 class="login-title">أهلاً بك 👦👧</h1>
+                <p class="login-subtitle">اكتب اسمك بمساعدة ولي الأمر</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="userNameInput">اسم الطفل</label>
+                    <input type="text" id="userNameInput" class="form-input" placeholder="أدخل اسم الطفل هنا" required>
+                </div>
+                
+                <div class="user-type">
+                    <div class="user-option active" data-type="child">
+                        <div class="user-icon">👦</div>
+                        <div>طفل</div>
+                    </div>
+                    <div class="user-option" data-type="parent">
+                        <div class="user-icon">👨‍👩‍👧‍👦</div>
+                        <div>ولي أمر</div>
+                    </div>
+                    <div class="user-option" data-type="teacher">
+                        <div class="user-icon">👩‍🏫</div>
+                        <div>معلم</div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-large" style="width: 100%; margin-top: 30px;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    دخول إلى المنصة
+                </button>
+            </form>
+            
+            <div class="back-link">
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للصفحة الرئيسية
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script>
+        // إضافة تفاعلية إضافية لصفحة تسجيل الدخول
+        document.addEventListener('DOMContentLoaded', () => {
+            const userOptions = document.querySelectorAll('.user-option');
+            const userNameInput = document.getElementById('userNameInput');
+            
+            // اختيار نوع المستخدم
+            userOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    userOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    learningPlatform.userData.userType = option.dataset.type;
+                });
+            });
+            
+            // حفظ الاسم عند الكتابة
+            userNameInput.addEventListener('input', () => {
+                learningPlatform.userData.userName = userNameInput.value;
+            });
+            
+            // التركيز على حقل الإدخال عند تحميل الصفحة
+            userNameInput.focus();
+        });
+    </script>
+</body>
+</html>
